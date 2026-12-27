@@ -312,112 +312,157 @@ function openTrailer(movie) {
   overlay.appendChild(container);
   document.body.appendChild(overlay);
 }
- function createCard(movie){
+ 
+function createCard(movie) {
   const card = document.createElement("div");
   card.className = "movie-card";
 
   const poster = document.createElement("div");
   poster.className = "movie-poster";
 
+  const img = document.createElement("img");
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.alt = movie.title + " poster";
+
+  poster.appendChild(img);
+
+  img.onerror = () => {
+    img.style.display = "none";
+    poster.textContent = movie.emoji || "🎬";
+  };
+
+  img.onload = () => {
+    img.style.display = "block";
+    poster.textContent = "";
+  };
+
   if (movie.poster) {
-    const img = document.createElement("img");
-   
-    img.loading = "lazy";
-    img.decoding = "async";
-    
     img.src = movie.poster;
-    img.alt = movie.title + " artwork";
-
-    img.onerror = () => {
-      img.remove();
-      poster.textContent = movie.emoji;
-    };
-
-    poster.appendChild(img);
   } else {
-    poster.textContent = movie.emoji;
+    poster.textContent = movie.emoji || "🎬";
   }
-// Open movie details when poster is clicked
-poster.style.cursor = "pointer";
-poster.addEventListener("click", () => {
-  openDetails(movie);
-});
+
+  // Automatically find the movie's actual poster
+  if (!movie._posterPromise) {
+    movie._posterPromise = fetch(
+      "/.netlify/functions/search-movies?q=" +
+      encodeURIComponent(movie.title)
+    )
+      .then(response => response.json())
+      .then(data => {
+        if (
+          data.Response !== "True" ||
+          !Array.isArray(data.Search)
+        ) {
+          return "";
+        }
+
+        const normalize = text =>
+          text.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+        const match = data.Search.find(item =>
+          normalize(item.Title) === normalize(movie.title)
+        );
+
+        return match &&
+          match.Poster &&
+          match.Poster !== "N/A"
+            ? match.Poster
+            : "";
+      })
+      .catch(() => "");
+  }
+
+  movie._posterPromise.then(foundPoster => {
+    if (foundPoster) {
+      movie.poster = foundPoster;
+      img.style.display = "block";
+      img.src = foundPoster;
+    }
+  });
+
+  poster.style.cursor = "pointer";
+  poster.addEventListener("click", () => {
+    openDetails(movie);
+  });
+
   const info = document.createElement("div");
   info.className = "movie-info";
 
   const title = document.createElement("h3");
   title.textContent = movie.title;
   title.style.cursor = "pointer";
-title.addEventListener("click", () => {
-  openDetails(movie);
-});
+
+  title.addEventListener("click", () => {
+    openDetails(movie);
+  });
 
   const details = document.createElement("p");
   details.textContent =
     movie.category + " • " + movie.year;
 
- 
-const watchButtons = [];
-if (movie.trailerId) {
-  const trailerButton = document.createElement("button");
+  const watchButtons = [];
 
-  trailerButton.textContent = "▶ Watch Trailer";
+  if (movie.trailerId) {
+    const trailerButton = document.createElement("button");
+    trailerButton.textContent = "▶ Watch Trailer";
 
-  trailerButton.addEventListener("click", () => {
-    openTrailer(movie);
-  });
+    trailerButton.addEventListener("click", () => {
+      openTrailer(movie);
+    });
 
-  watchButtons.push(trailerButton);
-}
+    watchButtons.push(trailerButton);
+  }
 
-if (movie.video || (movie.videoType === "youtube" && movie.videoId)) {
-  const playInside = document.createElement("button");
-  playInside.textContent = "▶ Play Inside ZORVEXA";
+  if (
+    movie.video ||
+    (movie.videoType === "youtube" && movie.videoId)
+  ) {
+    const playInside = document.createElement("button");
+    playInside.textContent = "▶ Play Inside ZORVEXA";
 
-  playInside.addEventListener("click", () => {
-    openPlayer(movie);
-  });
+    playInside.addEventListener("click", () => {
+      openPlayer(movie);
+    });
 
-  watchButtons.push(playInside);
-}
+    watchButtons.push(playInside);
+  }
 
-
-
-
-
-if (watchButtons.length === 0) {
-  const comingSoon = document.createElement("button");
-  comingSoon.textContent = "Coming Soon";
-  comingSoon.disabled = true;
-  watchButtons.push(comingSoon);
-}
+  if (watchButtons.length === 0) {
+    const comingSoon = document.createElement("button");
+    comingSoon.textContent = "Coming Soon";
+    comingSoon.disabled = true;
+    watchButtons.push(comingSoon);
+  }
 
   const fav = document.createElement("button");
   const watchlistButton = document.createElement("button");
 
-function updateWatchlistButton() {
-  watchlistButton.textContent = watchlist.includes(movie.id)
-    ? "❤️ Remove from Watchlist"
-    : "🤍 Add to Watchlist";
-}
-
-updateWatchlistButton();
-
-watchlistButton.addEventListener("click", () => {
-  if (watchlist.includes(movie.id)) {
-    watchlist = watchlist.filter(id => id !== movie.id);
-  } else {
-    watchlist.push(movie.id);
+  function updateWatchlistButton() {
+    watchlistButton.textContent = watchlist.includes(movie.id)
+      ? "❤️ Remove from Watchlist"
+      : "🤍 Add to Watchlist";
   }
 
-  localStorage.setItem(
-    "ZORVEXA-watchlist",
-    JSON.stringify(watchlist)
-  );
+  updateWatchlistButton();
 
- displayMovies();
-displayWatchlist();
-});
+  watchlistButton.addEventListener("click", () => {
+    if (watchlist.includes(movie.id)) {
+      watchlist = watchlist.filter(id => id !== movie.id);
+    } else {
+      watchlist.push(movie.id);
+    }
+
+    localStorage.setItem(
+      "ZORVEXA-watchlist",
+      JSON.stringify(watchlist)
+    );
+
+    displayMovies();
+    displayWatchlist();
+  });
+
   fav.textContent = favourites.includes(movie.id)
     ? "❤️ My List"
     : "♡ Add to List";
@@ -427,49 +472,55 @@ displayWatchlist();
   });
 
   const detailsButton = document.createElement("button");
-detailsButton.textContent = "ℹ️ Movie Details";
+  detailsButton.textContent = "ℹ️ Movie Details";
 
-detailsButton.addEventListener("click", () => {
-  openDetails(movie);
-});
-
-const rating = document.createElement("div");
-rating.className = "movie-rating";
-
-const ratingText = document.createElement("p");
-ratingText.textContent = "Rate this movie:";
-
-rating.appendChild(ratingText);
-
-for (let i = 1; i <= 5; i++) {
-  const star = document.createElement("button");
-  star.textContent = i <= (movieRatings[movie.id] || 0) ? "⭐" : "☆";
-
-  star.addEventListener("click", () => {
-    movieRatings[movie.id] = i;
-    localStorage.setItem(
-      "ZORVEXA-ratings",
-      JSON.stringify(movieRatings)
-    );
-    displayMovies();
+  detailsButton.addEventListener("click", () => {
+    openDetails(movie);
   });
 
-  rating.appendChild(star);
-}
+  const rating = document.createElement("div");
+  rating.className = "movie-rating";
 
-info.append(
-  title,
-  details,
-  detailsButton,
-  ...watchButtons,
-  fav,
-  rating,
-  watchlistButton
-);
+  const ratingText = document.createElement("p");
+  ratingText.textContent = "Rate this movie:";
+
+  rating.appendChild(ratingText);
+
+  for (let i = 1; i <= 5; i++) {
+    const star = document.createElement("button");
+
+    star.textContent =
+      i <= (movieRatings[movie.id] || 0) ? "⭐" : "☆";
+
+    star.addEventListener("click", () => {
+      movieRatings[movie.id] = i;
+
+      localStorage.setItem(
+        "ZORVEXA-ratings",
+        JSON.stringify(movieRatings)
+      );
+
+      displayMovies();
+    });
+
+    rating.appendChild(star);
+  }
+
+  info.append(
+    title,
+    details,
+    detailsButton,
+    ...watchButtons,
+    fav,
+    rating,
+    watchlistButton
+  );
+
   card.append(poster, info);
 
   return card;
 }
+
 
 // Display a movie collection
 function renderMovies(list, elementId) {
@@ -948,7 +999,6 @@ function displayWatchlist() {
     container.appendChild(card);
   });
 }
-// Official Anime Channels
 
 // Official Anime Channels
 const animeChannels = [
