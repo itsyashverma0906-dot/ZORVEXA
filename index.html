@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#080D19">
+  <meta name="description" content="ZORVEXA - Discover movies, explore trailers and enjoy entertainment.">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon-512.png">
+  <link rel="apple-touch-icon" href="icon-512.png">
+
+  <title>ZORVEXA | Movies & Trailers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="movieflix-loader">
+  <div class="loader-content">
+    <img src="icon-512.png" alt="ZORVEXA Logo">
+    <h1>ZOR<span>VEXA</span></h1>
+    <div class="loader-bar"></div>
+    <p>Preparing your ZORVEXA experience...</p>
+  </div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  setTimeout(function () {
+    const loader = document.getElementById("movieflix-loader");
+
+    if (loader) {
+      loader.style.display = "none";
+    }
+  }, 2000);
+});
+</script>
+<!-- NAVIGATION -->
+<header class="navbar">
+  <h1 class="logo">ZOR<span>VEXA</span></h1>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#movies">Movies</a>
+    <a href="#collections">Collections</a>
+    <a href="#bollywood">Bollywood</a>
+    <a href="#favourites">My List</a>
+    <a href="#about">About Us</a>
+  </nav>
+
+  <input
+    id="search"
+    type="search"
+    placeholder="Search movies..."
+  >
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="tag">WELCOME TO ZORVEXA</span>
+
+    <h2>
+      Unlimited Movies.<br>
+      Endless Entertainment.
+    </h2>
+
+    <p>
+      Discover amazing films, explore exciting trailers
+      and enjoy legally available entertainment.
+    </p>
+
+    <button onclick="showFeatured()">Explore Movies</button>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main id="movies">
+<section class="movie-section" id="all-movies">
+  <h2>🎬 All Movies</h2>
+  <div id="movie-list" class="movie-grid"></div>
+</section>
+
+  <section class="movie-section" id="trending-section">
+    <h2>🔥 Trending Movies</h2>
+    <div id="trending-list" class="movie-grid"></div>
+  </section>
+
+  <section id="continue-watching-section" class="movie-section" hidden>
+    <h2>▶ Continue Watching</h2>
+    <div id="continue-watching-list" class="movie-list"></div>
+  </section>
+
+  <section class="movie-section">
+    <h2>🔥 Featured Movies</h2>
+    <div id="featured-list" class="movie-grid"></div>
+  </section>
+
+  <section class="movie-section" id="collections">
+    <h2>🎬 Animation Collection</h2>
+    <div id="animation-list" class="movie-grid"></div>
+  </section>
+
+  <section class="movie-section" id="bollywood">
+    <h2>🎥 Bollywood Collection</h2>
+    <div id="bollywood-list" class="movie-grid"></div>
+  </section>
+
+ <section class="movie-section">
+  <h2>🌟 Browse Movies</h2>
+
+  <div class="categories">
+    <button onclick="filterMovies('All')">All</button>
+    <button onclick="filterMovies('Animation')">Animation</button>
+    <button onclick="filterMovies('Adventure')">Adventure</button>
+    <button onclick="filterMovies('Bollywood')">Bollywood</button>
+  </div>
+</section>
+
+  <section class="movie-section" id="favourites">
+    <h2>❤️ My Favourite Movies</h2>
+    <div id="favourite-list" class="movie-grid"></div>
+  </section>
+
+  <section id="watchlist-section">
+    <h2>❤️ My Watchlist</h2>
+    <div id="watchlist-movies" class="movie-grid"></div>
+  </section>
+
+  <section id="anime-section">
+    <h2>🎌 Anime Collection</h2>
+    <div id="anime-movies" class="movie-grid"></div>
+  </section>
+
+  <section id="giyu-section">
+    <h2>🌊 Giyu Tomioka – Water Hashira</h2>
+
+    <h3>⚔️ Giyu's Scenes & Fights</h3>
+    <div id="giyu-scenes" class="movie-grid"></div>
+
+    <h3>🎌 Demon Slayer Episodes</h3>
+    <div id="giyu-episodes" class="movie-grid"></div>
+  </section>
+
+  <div id="giyu-player" class="hidden">
+    <button onclick="closeGiyuPlayer()">⬅ Back to Giyu</button>
+
+    <h2 id="giyu-player-title"></h2>
+
+    <iframe
+      id="giyu-video-frame"
+      width="100%"
+      height="450"
+      src=""
+      title="Giyu Anime Video"
+      allowfullscreen
+      allow="autoplay; encrypted-media; picture-in-picture">
+    </iframe>
+  </div>
+
+  <section id="full-movies">
+    <h2>🍿 Watch Full Movies</h2>
+    <p>Enjoy legally available full-length movies inside ZORVEXA.</p>
+    <div id="full-movie-list" class="movie-grid"></div>
+  </section>
+
+</main>
+
+<!-- WATCH PAGE -->
+<section id="watch-page" class="watch-page" hidden>
+
+  <button class="back-button" onclick="closePlayer()">
+    ← Back to Movies
+  </button>
+
+  <h2 id="watch-title">Movie Title</h2>
+
+  <video
+    id="video-player"
+    controls
+    playsinline
+    preload="metadata"
+    style="width:100%; max-width:1000px; background:black;">
+  </video>
+
+  <iframe
+    id="youtube-player"
+    hidden
+    style="width:100%; max-width:1000px; aspect-ratio:16/9; border:0;"
+    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+    allowfullscreen
+    title="Movie video">
+  </iframe>
+
+  <p id="watch-description"></p>
+  <p id="watch-credit" class="credit"></p>
+
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about" class="about-section">
+
+  <h2>About ZORVEXA</h2>
+
+  <p>
+    Welcome to ZORVEXA! Discover movies, explore exciting
+    collections, watch trailers and enjoy legally available films.
+  </p>
+
+  <p><strong>App Creator:</strong> Yesh Verma</p>
+  <p><strong>Produced & Developed by:</strong> Yesh Verma</p>
+  <p><strong>App Name:</strong> ZORVEXA</p>
+  <p><strong>Version:</strong> 1.0</p>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+  <h2 class="logo">ZOR<span>VEXA</span></h2>
+
+  <p>Made with ❤️ for movie lovers.</p>
+  <p>Your Ultimate Entertainment Destination.</p>
+  <p>Free and legally available films only.</p>
+  <p>© 2026 ZORVEXA</p>
+  <p>Produced & Developed by Yesh Verma</p>
+  <p>© 2026 ZORVEXA. All Rights Reserved.</p>
+
+</footer>
+
+<!-- MAIN JAVASCRIPT -->
+<script src="script.js" defer></script>
+
+<!-- SERVICE WORKER -->
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js")
+        .then(() => console.log("ZORVEXA app is ready!"))
+        .catch(error => console.log("Service Worker error:", error));
+    });
+  }
+</script>
+
+<!-- MOVIE DETAILS PAGE -->
+<div id="details-page" class="hidden">
+
+  <button onclick="closeDetails()">⬅ Back</button>
+
+  <div class="details-content">
+
+    <img id="details-poster" src="" alt="Movie Poster">
+
+    <div>
+      <h1 id="details-title"></h1>
+      <p id="details-year"></p>
+      <p id="details-category"></p>
+      <p id="details-description"></p>
+      <button id="details-watch">🌐 Watch Full Movie</button>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,490 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+#all-movies {
+  scroll-margin-top: 100px;
+}
+
+body {
+  background: #080D19;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  min-height: 75px;
+  padding: 15px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  background: #080D19;
+  border-bottom: 1px solid #172A45;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.logo {
+  color: #087BFF;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: white;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #dce8f8;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #087BFF;
+}
+
+input {
+  background: #111D30;
+  color: white;
+  border: 1px solid #263D5C;
+  padding: 12px;
+  border-radius: 6px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #087BFF;
+  box-shadow: 0 0 10px rgba(8, 123, 255, 0.2);
+}
+
+.hero {
+  min-height: 410px;
+  padding: 90px 7%;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, #062653, #080D19 85%);
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.tag {
+  color: #42A5FF;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.hero h2 {
+  font-size: clamp(32px, 5vw, 55px);
+  margin: 20px 0;
+  line-height: 1.15;
+}
+
+.hero p {
+  color: #c1d0e3;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+button {
+  background: #087BFF;
+  border: none;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.25s;
+}
+
+button:hover {
+  background: #0062D6;
+  box-shadow: 0 0 15px rgba(8, 123, 255, 0.35);
+}
+
+button:disabled {
+  background: #45546A;
+  cursor: not-allowed;
+}
+
+.movie-section {
+  padding: 35px 5%;
+}
+
+.movie-section h2 {
+  margin-bottom: 22px;
+  font-size: 23px;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 20px;
+}
+
+.movie-card {
+  background: #111D30;
+  border: 1px solid #1C3452;
+  border-radius: 9px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.movie-card:hover {
+  transform: translateY(-7px);
+  border-color: #087BFF;
+  box-shadow: 0 8px 25px rgba(8, 123, 255, 0.15);
+}
+
+.movie-poster {
+  width: 100%;
+  height: 245px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #123B70, #101827);
+  display: grid;
+  place-items: center;
+  font-size: 65px;
+}
+
+.movie-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.movie-info {
+  padding: 14px;
+}
+
+.movie-info h3 {
+  font-size: 16px;
+  margin-bottom: 9px;
+}
+
+.movie-info p {
+  color: #aabbd1;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.movie-info button {
+  font-size: 11px;
+  padding: 9px 11px;
+  margin: 3px 2px 0 0;
+}
+
+.watch-page {
+  padding: 35px 5%;
+  min-height: 70vh;
+}
+
+.watch-page video {
+  display: block;
+  width: 100%;
+  max-width: 950px;
+  max-height: 550px;
+  background: black;
+  margin: 25px 0;
+}
+
+.watch-page h2 {
+  margin-top: 25px;
+}
+
+.back-button {
+  background: #263D5C;
+}
+
+.credit {
+  color: #aabbd1;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+footer {
+  background: #0D1728;
+  border-top: 1px solid #1C3452;
+  text-align: center;
+  padding: 35px;
+  color: #aabbd1;
+  line-height: 2;
+}
+
+footer .logo {
+  margin-bottom: 10px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  input {
+    width: 100%;
+  }
+
+  .hero {
+    padding: 65px 6%;
+  }
+
+  .movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .movie-poster {
+    height: 210px;
+  }
+}
+
+/* Movie Details Page */
+#details-page {
+  min-height: 100vh;
+  padding: 30px;
+  background: #080D19;
+  color: white;
+}
+
+#details-page:not(.hidden) {
+  display: block !important;
+  position: relative;
+  z-index: 999;
+}
+
+.details-content {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  max-width: 900px;
+  margin: 40px auto;
+}
+
+#details-poster {
+  width: 280px;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(8, 123, 255, 0.35);
+}
+
+#details-page h1 {
+  color: #42A5FF;
+  font-size: 35px;
+}
+
+#details-page button {
+  background: #087BFF;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 8px 5px 8px 0;
+}
+
+@media (max-width: 600px) {
+  .details-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Movie Rating */
+.movie-rating {
+  margin-top: 12px;
+}
+
+.movie-rating p {
+  margin-bottom: 5px;
+  color: white;
+}
+
+.movie-rating button {
+  background: transparent;
+  border: none;
+  color: #FFC857;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.movie-rating button:hover {
+  transform: scale(1.2);
+}
+
+/* ZORVEXA Loading Screen */
+#movieflix-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #080D19;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.loader-content img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  border-radius: 25px;
+  animation: logoPulse 1.5s infinite;
+}
+
+.loader-content h1 {
+  color: white;
+  font-size: 35px;
+  margin: 15px 0;
+  letter-spacing: 3px;
+}
+
+.loader-content h1 span {
+  color: #087BFF;
+}
+
+.loader-bar {
+  width: 180px;
+  height: 5px;
+  background: #26364D;
+  border-radius: 10px;
+  margin: 20px auto;
+  overflow: hidden;
+}
+
+.loader-bar::after {
+  content: "";
+  display: block;
+  width: 45%;
+  height: 100%;
+  background: #087BFF;
+  animation: loading 1.2s infinite;
+}
+
+.loader-content p {
+  color: #aabbd1;
+  font-size: 13px;
+}
+
+@keyframes logoPulse {
+  50% { transform: scale(1.08); }
+}
+
+@keyframes loading {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(400%); }
+}
+
+/* ZORVEXA Premium Watch Page */
+#watch-page {
+  min-height: 100vh;
+  background: #080D19;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+#watch-page h1 {
+  color: #42A5FF;
+  font-size: 30px;
+  margin: 15px 0;
+}
+
+#watch-page video {
+  display: block;
+  width: 100%;
+  max-width: 1100px;
+  max-height: 70vh;
+  margin: 25px auto;
+  background: #000;
+  border: 2px solid #263D5C;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(8, 123, 255, 0.2);
+}
+
+#watch-page p {
+  color: #c1d0e3;
+  max-width: 900px;
+  margin: 15px auto;
+}
+
+#watch-page button {
+  background: #087BFF;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+#watch-page button:hover {
+  background: #0062D6;
+}
+
+@media (max-width: 600px) {
+  #watch-page {
+    padding: 12px;
+  }
+
+  #watch-page h1 {
+    font-size: 22px;
+  }
+
+  #watch-page video {
+    border-radius: 6px;
+  }
+}
+
+/* About ZORVEXA */
+.about-section {
+  background: #0D1728;
+  color: white;
+  padding: 40px 25px;
+  margin-top: 30px;
+  border-top: 2px solid #087BFF;
+  text-align: center;
+}
+
+.about-section h2 {
+  color: #42A5FF;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.about-section p {
+  color: #c1d0e3;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 8px 0;
+}
