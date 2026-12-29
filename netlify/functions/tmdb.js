@@ -27,12 +27,50 @@ exports.handler = async function () {
 
     const data = await response.json();
 
+    const moviesWithTrailers = await Promise.all(
+      data.results.map(async (movie) => {
+        try {
+          const videoResponse = await fetch(
+            `https://api.themoviedb.org/3/movie/${movie.id}/videos?api_key=${apiKey}&language=en-US`
+          );
+
+          if (!videoResponse.ok) {
+            return movie;
+          }
+
+          const videoData = await videoResponse.json();
+
+          const trailer = videoData.results.find(
+            video =>
+              video.site === "YouTube" &&
+              video.type === "Trailer" &&
+              video.official === true
+          ) || videoData.results.find(
+            video =>
+              video.site === "YouTube" &&
+              video.type === "Trailer"
+          );
+
+          return {
+            ...movie,
+            trailerId: trailer ? trailer.key : null
+          };
+
+        } catch (error) {
+          return {
+            ...movie,
+            trailerId: null
+          };
+        }
+      })
+    );
+
     return {
       statusCode: 200,
       headers: {
         "Content-Type": "application/json"
       },
-      body: JSON.stringify(data.results)
+      body: JSON.stringify(moviesWithTrailers)
     };
 
   } catch (error) {
