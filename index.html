@@ -45,10 +45,12 @@ document.addEventListener("DOMContentLoaded", function () {
   <nav>
     <a href="#home">Home</a>
     <a href="#movies">Movies</a>
+    <a href="#ai-recommendations">🤖 AI For You</a>
     <a href="#collections">Collections</a>
     <a href="#bollywood">Bollywood</a>
     <a href="#favourites">My List</a>
     <a href="#about">About Us</a>
+    <a href="#premium">👑 Premium</a>
   </nav>
 
   <input
@@ -56,6 +58,16 @@ document.addEventListener("DOMContentLoaded", function () {
     type="search"
     placeholder="Search movies..."
   >
+
+  <div class="auth-buttons">
+    <button id="login-btn" onclick="openAuth('login')">Login</button>
+    <button id="signup-btn" onclick="openAuth('signup')">Sign Up</button>
+    <button id="logout-btn" onclick="logoutUser()" hidden>Logout</button>
+  </div>
+<div id="user-profile" hidden>
+  <img id="user-photo" alt="Profile">
+  <span id="user-email"></span>
+</div>
 </header>
 
 <!-- HERO SECTION -->
@@ -177,15 +189,20 @@ document.addEventListener("DOMContentLoaded", function () {
   </button>
 
   <h2 id="watch-title">Movie Title</h2>
-
-  <video
-    id="video-player"
-    controls
-    playsinline
-    preload="metadata"
-    style="width:100%; max-width:1000px; background:black;">
-  </video>
-
+<video
+  id="video-player"
+  controls
+  playsinline
+  preload="metadata"
+  style="
+    width:100%;
+    max-width:1000px;
+    aspect-ratio:16/9;
+    object-fit:contain;
+    background:black;
+    border-radius:12px;
+  ">
+</video>
   <iframe
     id="youtube-player"
     hidden
@@ -217,6 +234,110 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </section>
 
+<!-- LOGIN / SIGNUP MODAL -->
+<div id="auth-modal" class="hidden">
+  <div class="auth-box">
+    <button onclick="closeAuth()">✖</button>
+
+    <h2 id="auth-title">Login to ZORVEXA</h2>
+
+    <input id="auth-name" type="text"
+      placeholder="Your name" hidden>
+
+    <input id="auth-email" type="email"
+      placeholder="Email address">
+
+    <input id="auth-password" type="password"
+      placeholder="Password">
+
+    <button id="auth-submit" onclick="submitAuth()">
+      Login
+    </button>
+    <button type="button" onclick="signInWithGoogle()">
+     Continue with Google
+     </button>
+    <p id="auth-message"></p>
+
+    <p id="auth-switch">
+      New user?
+      <a href="#" onclick="openAuth('signup'); return false;">
+        Create account
+      </a>
+    </p>
+  </div>
+</div>
+<!-- ZORVEXA PREMIUM MEMBERSHIP -->
+<section id="premium" class="premium-section">
+
+  <h2>👑 ZORVEXA PREMIUM</h2>
+  <p>Unlock the Ultimate Movie Experience!</p>
+
+  <div class="premium-card">
+    <h3>FREE PLAN</h3>
+    <h2>₹0 <small>/ forever</small></h2>
+    <p>✓ Watch available movies</p>
+    <p>✓ Create your watchlist</p>
+    <p>✓ Google Login</p>
+  </div>
+
+  <div class="premium-card premium-gold">
+    <h3>👑 PREMIUM PLAN</h3>
+    <h2>3 Months FREE</h2>
+<h2>₹0 <small>/ first 3 months</small></h2>
+<p>After trial: ₹49/month</p>
+    <p>✓ Exclusive movie collections</p>
+    <p>✓ Premium profile badge</p>
+    <p>✓ Special themes</p>
+    <p>✓ More exciting features</p>
+ <button onclick="startFreeTrial()">
+  🎁 Start 3 Months FREE Trial
+</button>
+  </div>
+
+</section>
+
+<!-- FREE LEGAL FULL MOVIES -->
+<section id="free-full-movies" class="movies-section">
+  <h2>🎬 FREE FULL MOVIES</h2>
+  <p>Watch legally free movies on ZORVEXA!</p>
+
+  <div id="free-movie-list" class="movie-grid">
+    <p>Loading free movies...</p>
+  </div>
+</section>
+
+<!-- ZORVEXA AI RECOMMENDATIONS -->
+<section id="ai-recommendations" class="ai-section">
+
+  <h2>🤖 ZORVEXA AI FOR YOU</h2>
+
+  <p>Your personal AI movie assistant</p>
+
+  <div class="ai-box">
+
+    <h3>🎬 What do you feel like watching?</h3>
+
+    <select id="ai-genre">
+      <option value="Action">🔥 Action</option>
+      <option value="Comedy">😂 Comedy</option>
+      <option value="Romance">❤️ Romance</option>
+      <option value="Horror">👻 Horror</option>
+      <option value="Animation">🎨 Animation</option>
+      <option value="Sci-Fi">🚀 Sci-Fi</option>
+      <option value="Thriller">🕵️ Thriller</option>
+      <option value="Drama">🎭 Drama</option>
+    </select>
+
+    <button onclick="getAIRecommendations()">
+      ✨ Recommend Movies
+    </button>
+
+  </div>
+
+  <div id="ai-results" class="ai-results"></div>
+
+</section>
+
 <!-- FOOTER -->
 <footer>
 
@@ -232,6 +353,9 @@ document.addEventListener("DOMContentLoaded", function () {
 </footer>
 
 <!-- MAIN JAVASCRIPT -->
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+
 <script src="script.js" defer></script>
 
 <!-- SERVICE WORKER -->
@@ -245,6 +369,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 </script>
 
+
 <!-- MOVIE DETAILS PAGE -->
 <div id="details-page" class="hidden">
 
@@ -254,16 +379,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
     <img id="details-poster" src="" alt="Movie Poster">
 
-    <div>
+    <div class="details-info">
+
       <h1 id="details-title"></h1>
+
       <p id="details-year"></p>
       <p id="details-category"></p>
       <p id="details-description"></p>
-      <button id="details-watch">🌐 Watch Full Movie</button>
-    </div>
 
+      <div id="details-extra"></div>
+
+      <button id="details-watch">
+        🌐 Watch Full Movie
+      </button>
+
+      <button id="details-trailer">
+        🎬 Watch Trailer
+      </button>
+
+    </div>
   </div>
 </div>
-
 </body>
 </html>
