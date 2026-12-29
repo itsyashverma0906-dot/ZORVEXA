@@ -243,6 +243,7 @@ const movies = [
   }
 ];
 ```
+```
 
 // Safe local storage reader
 function readStorage(key, fallback) {
