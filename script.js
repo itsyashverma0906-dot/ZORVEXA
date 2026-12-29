@@ -1470,3 +1470,67 @@ async function loadTMDBMovies() {
 }
 
 loadTMDBMovies();
+
+async function loadYouTubeMovies() {
+  try {
+    const response = await fetch("/.netlify/functions/youtube");
+
+    if (!response.ok) {
+      throw new Error("YouTube movies could not load.");
+    }
+
+    const data = await response.json();
+
+    const youtubeMovies = data.map(movie => ({
+      id: "youtube-" + movie.videoId,
+      title: movie.title,
+      year: "YouTube",
+      category: "Bollywood",
+      genre: "Movie",
+      emoji: "🎬",
+      poster: movie.thumbnail,
+      description: movie.description,
+      videoType: "youtube",
+      videoId: movie.videoId,
+      credit: "Official YouTube channel: " + movie.channel
+    }));
+
+    const container = document.getElementById("youtube-movie-list");
+
+    if (!container) {
+      console.error("youtube-movie-list container not found.");
+      return;
+    }
+
+    container.replaceChildren();
+
+    youtubeMovies.forEach(movie => {
+      const card = document.createElement("div");
+      card.className = "movie-card";
+
+      const poster = document.createElement("img");
+      poster.src = movie.poster;
+      poster.alt = movie.title;
+
+      const title = document.createElement("h3");
+      title.textContent = movie.title;
+
+      const channel = document.createElement("p");
+      channel.textContent = movie.credit;
+
+      const button = document.createElement("button");
+      button.textContent = "▶ Watch Movie";
+      button.onclick = () => openPlayer(movie);
+
+      card.append(poster, title, channel, button);
+      container.appendChild(card);
+    });
+
+    console.log("YouTube movies loaded successfully!");
+
+  } catch (error) {
+    console.error("YouTube movies error:", error);
+  }
+}
+
+loadYouTubeMovies();
