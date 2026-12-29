@@ -1,11 +1,13 @@
+```javascript
 const movies = [
   {
     id: 1,
     title: "Big Buck Bunny",
     category: "Animation",
     year: 2008,
+    isPremium: false,
     emoji: "🐰",
-   poster: "https://images.unsplash.com/photo-1535241749838-299277b6305f?w=500",
+    poster: "https://images.unsplash.com/photo-1535241749838-299277b6305f?w=500",
     video: "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c0/Big_Buck_Bunny_4K.webm/Big_Buck_Bunny_4K.webm.720p.vp9.webm",
     credit: "Blender Foundation - Creative Commons Attribution 3.0",
     description: "A funny animated adventure about a giant rabbit."
@@ -15,6 +17,7 @@ const movies = [
     title: "Sintel",
     category: "Adventure",
     year: 2010,
+    isPremium: false,
     emoji: "🐉",
     poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500",
     video: "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f1/Sintel_movie_4K.webm/Sintel_movie_4K.webm.720p.vp9.webm",
@@ -26,6 +29,7 @@ const movies = [
     title: "Elephants Dream",
     category: "Animation",
     year: 2006,
+    isPremium: false,
     emoji: "🐘",
     poster: "https://images.unsplash.com/photo-1511497584788-876760111969?w=500",
     description: "An animated journey through a mysterious machine.",
@@ -37,16 +41,18 @@ const movies = [
     title: "Tears of Steel",
     category: "Sci-Fi",
     year: 2012,
+    isPremium: false,
     emoji: "🤖",
     poster: "./posters/tears-of-steel.jpg",
     video: "./videos/Tears_of_Steel_1080p.webm",
-   description: "A science-fiction adventure featuring robots and visual effects.",
+    description: "A science-fiction adventure featuring robots and visual effects."
   },
   {
     id: 5,
     title: "Spring",
     category: "Animation",
     year: 2019,
+    isPremium: false,
     emoji: "🌸",
     poster: "./posters/spring.jpg",
     description: "A shepherd girl and her dog encounter ancient mountain spirits.",
@@ -58,6 +64,7 @@ const movies = [
     title: "Agent 327: Operation Barbershop",
     category: "Comedy",
     year: 2017,
+    isPremium: false,
     emoji: "🕵️",
     poster: "./posters/agent-327.jpg",
     description: "A secret agent gets caught in a chaotic barbershop adventure.",
@@ -70,6 +77,7 @@ const movies = [
     category: "Bollywood",
     genre: "Comedy",
     year: 2009,
+    isPremium: true,
     emoji: "🎓",
     poster: "./posters/3-idiots.jpg",
     description: "A comedy-drama about friendship and college life.",
@@ -83,6 +91,7 @@ const movies = [
     category: "Bollywood",
     genre: "Action",
     year: 2016,
+    isPremium: true,
     emoji: "🏆",
     poster: "./posters/dangal.webp",
     description: "A sports drama about wrestling and determination.",
@@ -93,9 +102,10 @@ const movies = [
   {
     id: 9,
     title: "Taare Zameen Par",
-   category: "Bollywood",
+    category: "Bollywood",
     genre: "Drama",
     year: 2007,
+    isPremium: true,
     emoji: "🎨",
     poster: "./posters/taare-zameen-par.webp",
     description: "A heartwarming story about a young boy.",
@@ -107,6 +117,7 @@ const movies = [
     title: "Animal",
     category: "Bollywood",
     year: 2023,
+    isPremium: true,
     emoji: "🐺",
     poster: "./posters/animal.jpg",
     description: "A powerful action crime drama starring Ranbir Kapoor.",
@@ -119,6 +130,7 @@ const movies = [
     title: "Kantara",
     category: "Indian",
     year: 2022,
+    isPremium: true,
     emoji: "🔥",
     poster: "./posters/kantara.jpg",
     description: "A mystery action drama rooted in traditional folklore.",
@@ -131,6 +143,7 @@ const movies = [
     title: "Avengers: Endgame",
     category: "Hollywood",
     year: 2019,
+    isPremium: true,
     emoji: "🦸",
     poster: "./posters/avengers-endgame.jpg",
     description: "The Avengers unite for their final battle against Thanos.",
@@ -143,6 +156,7 @@ const movies = [
     title: "Dhurandhar: The Revenge",
     category: "Bollywood",
     year: 2026,
+    isPremium: true,
     emoji: "🔥",
     poster: "./posters/dhurandhar-2.jpg",
     description: "The sequel to the action thriller Dhurandhar.",
@@ -155,6 +169,7 @@ const movies = [
     title: "Journey to the West: Conquering the Demons",
     category: "International",
     year: 2013,
+    isPremium: true,
     emoji: "🐒",
     poster: "./posters/journey-to-the-west.jpg",
     description: "A fantasy adventure inspired by the legendary Monkey King tale.",
@@ -166,6 +181,7 @@ const movies = [
     title: "Chandu Champion",
     category: "Bollywood",
     year: 2024,
+    isPremium: true,
     emoji: "🏅",
     poster: "./posters/chandu-champion.jpg",
     description: "A sports biographical drama starring Kartik Aaryan.",
@@ -178,6 +194,7 @@ const movies = [
     title: "The Monkey King",
     category: "International",
     year: 2014,
+    isPremium: true,
     emoji: "🐵",
     poster: "./posters/monkey-king.webp",
     description: "A fantasy adventure starring Donnie Yen.",
@@ -190,39 +207,42 @@ const movies = [
     category: "Animation",
     genre: "Comedy",
     year: 2016,
+    isPremium: false,
     emoji: "🦙",
     poster: "./posters/caminandes.webp",
     description: "Koro the llama and Oti the penguin compete for the last tasty berry.",
     video: "https://video.blender.org/static/webseed/23f3ef79-15dc-44c5-aa45-cf92e78a4509-720.mp4",
     credit: "Blender Foundation"
   },
- {
-  id: 18,
-  title: "KING",
-  category: "Bollywood",
-  genre: "Action",
-  year: 2026,
-  emoji: "👑",
- poster: "./posters/king.jpg",
-  description: "An action thriller starring Shah Rukh Khan, directed by Siddharth Anand.",
-  trailerId: "Q8GhNKatgD8",
-  credit: "Red Chillies Entertainment"
-},
-
-{
-  id: 19,
-  title: "The Conjuring",
-  category: "Hollywood",
-  genre: "Horror",
-  year: 2013,
-  emoji: "👻",
-  poster: "./posters/the-conjuring.webp",
-  description: "A family experiences terrifying supernatural events.",
-  trailerId: "k10ETZ41q5o",
-  watchUrl: "https://www.netflix.com/in/title/70251894",
-  credit: "Warner Bros."
-}
+  {
+    id: 18,
+    title: "KING",
+    category: "Bollywood",
+    genre: "Action",
+    year: 2026,
+    isPremium: true,
+    emoji: "👑",
+    poster: "./posters/king.jpg",
+    description: "An action thriller starring Shah Rukh Khan, directed by Siddharth Anand.",
+    trailerId: "Q8GhNKatgD8",
+    credit: "Red Chillies Entertainment"
+  },
+  {
+    id: 19,
+    title: "The Conjuring",
+    category: "Hollywood",
+    genre: "Horror",
+    year: 2013,
+    isPremium: true,
+    emoji: "👻",
+    poster: "./posters/the-conjuring.webp",
+    description: "A family experiences terrifying supernatural events.",
+    trailerId: "k10ETZ41q5o",
+    watchUrl: "https://www.netflix.com/in/title/70251894",
+    credit: "Warner Bros."
+  }
 ];
+```
 
 // Safe local storage reader
 function readStorage(key, fallback) {
@@ -436,7 +456,24 @@ function createCard(movie) {
 
   const details = document.createElement("p");
   details.textContent = movie.category + " • " + movie.year;
+// FREE / PREMIUM badge
+const planBadge = document.createElement("span");
 
+if (movie.isPremium === true) {
+  planBadge.textContent = "👑 PREMIUM";
+  planBadge.style.background = "#8b5cf6";
+} else {
+  planBadge.textContent = "🟢 FREE";
+  planBadge.style.background = "#15803d";
+}
+
+planBadge.style.color = "white";
+planBadge.style.padding = "5px 10px";
+planBadge.style.borderRadius = "8px";
+planBadge.style.display = "inline-block";
+planBadge.style.margin = "8px 0";
+planBadge.style.fontSize = "12px";
+planBadge.style.fontWeight = "bold";
   const buttons = [];
 
   if (movie.trailerId) {
@@ -525,16 +562,16 @@ function createCard(movie) {
 
     displayMovies();
   };
-
-  info.append(
-    title,
-    details,
-    detailsButton,
-    ...buttons,
-    fav,
-    rating,
-    watchlistButton
-  );
+info.append(
+  title,
+  details,
+  planBadge,
+  detailsButton,
+  ...buttons,
+  fav,
+  rating,
+  watchlistButton
+);
 
   card.append(poster, info);
 
