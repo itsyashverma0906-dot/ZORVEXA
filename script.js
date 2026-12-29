@@ -1446,7 +1446,8 @@ async function loadTMDBMovies() {
         ? "https://image.tmdb.org/t/p/w500" + movie.poster_path
         : "",
       description: movie.overview || "No description available.",
-      credit: "TMDB"
+      credit: "TMDB",
+      trailerId: movie.trailerId || null,
     }));
 
     const existingIds = new Set(
